@@ -72,7 +72,7 @@ async function exec(context: vscode.ExtensionContext) {
 		}
 	}
 
-	vscode.window.showInformationMessage(vscode.l10n.t('Файлы успешно восстановлены!'));
+	vscode.window.showInformationMessage(vscode.l10n.t('The files have been successfully restored!'));
 }
 
 async function create_files(workpath:string, directoryPath: string, oldFileName: string, oldFilePath: string[], projectName: string) {
