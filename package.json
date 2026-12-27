@@ -14,8 +14,8 @@
   "contributes": {
     "commands": [
       {
-        "command": "local-history-restore.helloWorld",
-        "title": "Hello World"
+        "command": "local-history-restore.restore",
+        "title": "Local History Restore"
       }
     ]
   },
@@ -40,5 +40,6 @@
   "overrides": {
     "diff": "^8.0.4",
     "serialize-javascript": "^7.0.6"
-  }
+  },
+  "publisher": "Vertyni"
 }

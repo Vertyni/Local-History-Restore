@@ -1,26 +1,94 @@
-// The module 'vscode' contains the VS Code extensibility API
-// Import the module and reference it with the alias vscode in your code below
 import * as vscode from 'vscode';
+import * as path from 'path';
+import { readdir, readFile, copyFile, mkdir } from 'node:fs/promises';
 
-// This method is called when your extension is activated
-// Your extension is activated the very first time the command is executed
 export function activate(context: vscode.ExtensionContext) {
 
-	// Use the console to output diagnostic information (console.log) and errors (console.error)
-	// This line of code will only be executed once when your extension is activated
-	console.log('Congratulations, your extension "local-history-restore" is now active!');
-
-	// The command has been defined in the package.json file
-	// Now provide the implementation of the command with registerCommand
-	// The commandId parameter must match the command field in package.json
-	const disposable = vscode.commands.registerCommand('local-history-restore.helloWorld', () => {
-		// The code you place here will be executed every time your command is executed
-		// Display a message box to the user
+	const disposable = vscode.commands.registerCommand('local-history-restore.restore', async () => {
 		vscode.window.showInformationMessage('Hello World from Local History Restore!');
+
+		await exec(context);
 	});
 
 	context.subscriptions.push(disposable);
 }
-
-// This method is called when your extension is deactivated
 export function deactivate() {}
+
+interface HistoryFile {
+	resource: string;
+	entries: HistoryEntries[];
+}
+interface HistoryEntries {
+	id: string;
+	timestamp: number;
+}
+
+async function exec(context: vscode.ExtensionContext) {
+	const workpath = vscode.workspace.workspaceFolders?.[0]?.uri.fsPath;
+
+	if (!workpath) return;
+
+	const recoveryThis = await vscode.window.showInformationMessage(
+		'Папка recovery создасться в этой директории, вы согласны?',
+		{ modal: true },
+		'Да',
+		'Нет'
+	);
+	
+	if (recoveryThis != 'Да') {
+		return;
+	}
+
+	await mkdir(path.join(workpath, 'recovery'), { recursive: true });
+	const recoveryName = await vscode.window.showInputBox({
+		'title': 'Введите название проекта'
+	});
+
+	if (!recoveryName) {
+		vscode.window.showInformationMessage('Вы не указали название!');
+		return;
+	}
+	
+	const historyDirectory = vscode.Uri.joinPath(context.globalStorageUri, '..', '..', 'History').fsPath;
+	const historyFiles = await readdir(historyDirectory, { withFileTypes: true});
+
+	for (let i = 0; i < historyFiles.length; i++) {
+
+		const entry = historyFiles[i];
+
+		if (entry.isDirectory()) {
+			const directoryFolder = path.join(entry.parentPath, entry.name);
+			const directoryFiles = await readdir(directoryFolder);
+
+			if (directoryFiles.includes('entries.json')) {
+				const entries = await readFile(path.join(directoryFolder, 'entries.json'), 'utf8');
+				const parsedEntries: HistoryFile = JSON.parse(entries);
+
+				if (parsedEntries['resource'].includes(recoveryName)) {
+					const fileName: HistoryEntries[] = parsedEntries['entries'].sort((a, b) => a['timestamp'] - b['timestamp']);
+					const oldFilePath = parsedEntries['resource'];
+
+					await create_files(workpath, directoryFolder, fileName[0]['id'], oldFilePath.split('/'), recoveryName);
+				}
+			}
+		}
+	}
+
+	vscode.window.showInformationMessage('Файлы успешно восстановлены!');
+}
+
+async function create_files(workpath:string, directoryPath: string, oldFileName: string, oldFilePath: string[], projectName: string) {
+
+	const fileIndex = oldFilePath.indexOf(projectName);
+	const newFilePath = oldFilePath.slice(fileIndex + 1);
+	const filePath = path.join(workpath, 'recovery', ...newFilePath);
+	
+	const dir = path.dirname(filePath)
+
+	await mkdir(dir, { recursive: true });
+
+	await copyFile(
+		path.join(directoryPath, oldFileName),
+		filePath
+	);
+}
