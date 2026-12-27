@@ -5,7 +5,7 @@
 Расширение **VS Code**, которое восстанавливает удаленные файлы проекта из локальной истории. Оно работает, даже если было установлено после потери файлов.
 
 ### **Как использовать**:
-1. Установите расширение из VS Code (example.com) или из релизов.
+1. Установите расширение из [VS Code](https://marketplace.visualstudio.com/items?itemName=Vertyni.local-history-restore) или из релизов.
 2. Нажмите Ctrl + Shift + P и введите Local History Restore.
 
    ![Выбор запуска](images/select-exec.png)
