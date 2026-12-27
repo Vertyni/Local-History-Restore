@@ -7,8 +7,10 @@ The **VS Code** extension that restores a deleted project folder from the local 
 ### **How to use**:
 1. Install the extension from VS Code (example.com) or the releases.
 2. Press Ctrl + Shift + P and enter Local History Restore.
+
    ![Select exec](readme/select-exec.png)
 3. Agree to create a folder and enter the project name (the folder that was opened via VS Code).
+
    ![Enter project name](readme/enter-project-name.png)
 4. Wait. The extension will automatically find all project files in the history and restore them.
 5. Check the recovery folder; it will contain the restored files.
