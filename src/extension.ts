@@ -3,10 +3,7 @@ import * as path from 'path';
 import { readdir, readFile, copyFile, mkdir } from 'node:fs/promises';
 
 export function activate(context: vscode.ExtensionContext) {
-
 	const disposable = vscode.commands.registerCommand('local-history-restore.restore', async () => {
-		vscode.window.showInformationMessage('Hello World from Local History Restore!');
-
 		await exec(context);
 	});
 

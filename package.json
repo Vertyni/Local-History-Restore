@@ -3,6 +3,12 @@
   "displayName": "Local History Restore",
   "description": "Restore a deleted project folder from VS Code Local History. Works even if installed after the loss.",
   "version": "0.0.1",
+  "l10n": "./l10n",
+  "icon": "./images/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Vertyni/local-history-restore.git"
+  },
   "engines": {
     "vscode": "^1.150.0"
   },
