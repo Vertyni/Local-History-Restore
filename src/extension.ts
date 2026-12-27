@@ -29,23 +29,24 @@ async function exec(context: vscode.ExtensionContext) {
 	if (!workpath) return;
 
 	const recoveryThis = await vscode.window.showInformationMessage(
-		'Папка recovery создасться в этой директории, вы согласны?',
+		vscode.l10n.t('The recovery folder will be created in this directory. Continue?'),
 		{ modal: true },
-		'Да',
-		'Нет'
+		vscode.l10n.t('Yes'),
+		vscode.l10n.t('No')
 	);
 	
-	if (recoveryThis != 'Да') {
+	if (recoveryThis != vscode.l10n.t('Yes')) {
 		return;
 	}
 
 	await mkdir(path.join(workpath, 'recovery'), { recursive: true });
 	const recoveryName = await vscode.window.showInputBox({
-		'title': 'Введите название проекта'
+		'title': vscode.l10n.t('Enter project name'),
+		'placeHolder': vscode.l10n.t('my_project')
 	});
 
 	if (!recoveryName) {
-		vscode.window.showInformationMessage('Вы не указали название!');
+		vscode.window.showInformationMessage(vscode.l10n.t('You haven’t specified the project name!'));
 		return;
 	}
 	
@@ -74,7 +75,7 @@ async function exec(context: vscode.ExtensionContext) {
 		}
 	}
 
-	vscode.window.showInformationMessage('Файлы успешно восстановлены!');
+	vscode.window.showInformationMessage(vscode.l10n.t('Файлы успешно восстановлены!'));
 }
 
 async function create_files(workpath:string, directoryPath: string, oldFileName: string, oldFilePath: string[], projectName: string) {

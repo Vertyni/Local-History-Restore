@@ -1,0 +1,9 @@
+﻿{
+    "The recovery folder will be created in this directory. Continue?": "Папка recovery создастся в этой директории, вы согласны?",
+    "Yes": "Да",
+    "No": "Нет",
+    "Enter project name": "Введите имя проекта",
+    "my_project": "мой_проект",
+    "You haven’t specified the project name!": "Вы не указали название проекта!",
+    "The files have been successfully restored!": "Файлы успешно восстановлены!"
+}
